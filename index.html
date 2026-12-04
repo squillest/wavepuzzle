@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wavepuzzle</title>
+<style>
+:root{--bg:#101521;--panel:#1a2435;--panel2:#222f44;--ink:#f4f6fb;--muted:#aab6c8;--cyan:#55d6d0;--pink:#ff7898;--gold:#ffd166;--line:#35445d;--good:#70e0a0;--bad:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263c58 0,#101521 55%);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:var(--cyan);color:#092026;font-weight:800;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed;transform:none}button.secondary{background:#34445e;color:var(--ink)}button.danger{background:#713c50;color:#fff}button.small{padding:7px 10px;font-size:.88rem}
+input{background:#0e1623;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;width:100%;outline:none}input:focus{border-color:var(--cyan)}
+header{max-width:1100px;margin:auto;padding:22px 20px 8px;display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.06em;margin:0}h1 span{color:var(--cyan)}.tag{color:var(--muted);font-size:.9rem}
+main{max-width:1100px;margin:0 auto;padding:14px 20px 50px}.panel{background:linear-gradient(145deg,#1b2739,#172132);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 50px #0003;margin:14px 0}.home-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:6px}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1}.muted{color:var(--muted)}.hidden{display:none!important}.room-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.code{font-size:1.5rem;letter-spacing:.18em;font-weight:900;color:var(--gold)}.players{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.player-chip{padding:7px 11px;background:#29384e;border:1px solid #41536d;border-radius:99px}.player-chip.me{border-color:var(--cyan);color:var(--cyan)}.host-panel{border:1px solid #6b5a35;background:#29291f;border-radius:14px;padding:16px;margin-top:14px}.direction{background:#e4fbf8;color:#102b31;border-radius:14px;padding:14px 18px;font-weight:850;font-size:1.08rem;margin:12px 0 18px}.score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}.team-score{background:#111b2a;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.team-score strong{font-size:2.3rem;display:block}.team-score.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}.vs{color:var(--muted);font-weight:900}.game-layout{display:grid;grid-template-columns:1fr 300px;gap:16px}.game-main{min-width:0}.phase{color:var(--gold);font-size:.78rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.extremes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.extreme{background:#111b2a;border:1px solid var(--line);border-radius:13px;padding:13px;font-weight:900;text-align:center}.extreme.left{color:#79b7ff}.extreme.right{color:#ff9ab0}.clue{font-size:clamp(2rem,6vw,3.8rem);font-weight:950;text-align:center;letter-spacing:-.04em;padding:20px 8px;color:var(--gold);overflow-wrap:anywhere}.dial-wrap{padding:12px 0 18px}.dial{height:22px;background:linear-gradient(90deg,#6d879f 0 10%,#e4e8ec 10% 20%,#e4e8ec 80% 90%,#6d879f 90% 100%);border-radius:99px;position:relative;margin:24px 8px 12px}.dial:before{content:"";position:absolute;left:10%;right:10%;height:100%;background:linear-gradient(90deg,#e6b74f,#70d4b1);border-radius:99px}.target{position:absolute;top:-10px;height:42px;width:5px;background:#fff;border:1px solid #14202c;left:50%;transform:translateX(-50%);z-index:2}.guess-marker{position:absolute;top:-17px;height:56px;width:3px;background:var(--pink);left:50%;z-index:3}.dial-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}.slider{width:100%;accent-color:var(--cyan);margin:16px 0}.log{max-height:340px;overflow:auto;font-size:.9rem}.log p{border-bottom:1px solid #2b394e;padding:7px 0;margin:0}.log p:first-child{color:var(--gold)}.sidebar h3{margin-top:0}.hint{font-size:.88rem;color:var(--muted)}.choice-row{display:flex;gap:10px}.choice-row button{flex:1}.status{color:var(--muted);font-size:.85rem}.toast{position:fixed;right:18px;bottom:18px;background:#e4fbf8;color:#102b31;padding:13px 18px;border-radius:12px;font-weight:800;box-shadow:0 10px 30px #0005;z-index:10;animation:pop .2s ease}@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}.win{text-align:center;padding:38px 20px}.win h2{font-size:clamp(2rem,6vw,4rem);color:var(--gold)}.hotseat-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:4px 9px;font-size:.78rem;margin-left:8px}
+@media(max-width:760px){.home-grid,.game-layout{grid-template-columns:1fr}.sidebar{order:2}.panel{padding:17px}.score-row{gap:5px}.team-score{padding:10px 5px}.team-score strong{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<header><div><h1>Wave<span>puzzle</span></h1><div class="tag">Read the clue. Find the wavelength.</div></div><div class="tag" id="connection">Connecting…</div></header>
+<main>
+<section id="home">
+  <div class="home-grid">
+    <div class="panel">
+      <h2>Play with friends</h2>
+      <div class="field"><label for="playerName">Your name</label><input id="playerName" maxlength="18" placeholder="e.g. Anna" autocomplete="nickname"></div>
+      <div class="actions"><button id="createBtn">Create room</button></div>
+      <div class="field"><label for="joinCode">Room code</label><input id="joinCode" maxlength="5" placeholder="ABCDE" style="text-transform:uppercase;letter-spacing:.18em"></div>
+      <button id="joinBtn" class="secondary" style="width:100%">Join room</button>
+      <p class="hint">Share the five-letter room code with 2–12 players. Everyone needs their own browser/device.</p>
+    </div>
+    <div class="panel">
+      <h2>Try hot-seat mode</h2>
+      <p class="muted">Play locally on one device to test the rules and take turns passing the screen. No Firebase connection is needed for hot-seat play.</p>
+      <div class="field"><label for="hotNames">Player names (comma-separated)</label><input id="hotNames" value="Alex, Blake, Casey, Drew"></div>
+      <button id="hotBtn" class="secondary" style="width:100%">Start hot-seat game</button>
+      <p class="hint">For 2–12 players. Teams are assigned by alternating seats.</p>
+    </div>
+  </div>
+  <div class="panel"><h3>How to play</h3><p class="muted">The Psychic sees a secret target and gives a one-word clue between two opposing extremes. Their team places the dial; the other team predicts whether the dial landed left or right of the target. The Psychic team scores for accuracy, and the other team can earn a point for a correct side guess. First team to 10 wins.</p></div>
+</section>
+<section id="lobby" class="hidden">
+  <div class="panel">
+    <div class="room-top"><div><div class="muted">ROOM CODE</div><div class="code" id="roomCode">-----</div></div><button id="leaveLobby" class="danger">Leave room</button></div>
+    <h2>Waiting room</h2><div class="muted">Players in this room</div><div class="players" id="lobbyPlayers"></div>
+    <div id="hostPanel" class="host-panel hidden"><strong>Host controls</strong><p class="hint">Choose the number of points needed to win. Teams are assigned by alternating player seats.</p><div class="field"><label for="winScore">Points to win</label><input id="winScore" type="number" min="5" max="20" value="10"></div><button id="startBtn">Start game</button></div>
+    <p class="hint" id="lobbyStatus">Waiting for the host to start…</p>
+  </div>
+</section>
+<section id="game" class="hidden">
+  <div class="direction" id="direction">Loading game…</div>
+  <div class="panel">
+    <div class="score-row">
+      <div class="team-score" id="team0"><div>TEAM BLUE</div><strong id="score0">0</strong><small id="team0Names" class="muted"></small></div>
+      <div class="vs">VS</div>
+      <div class="team-score" id="team1"><div>TEAM PINK</div><strong id="score1">0</strong><small id="team1Names" class="muted"></small></div>
+    </div>
+  </div>
+  <div class="game-layout">
+    <div class="game-main panel">
+      <div class="phase" id="phaseLabel">PHASE</div>
+      <div class="extremes"><div class="extreme left" id="leftExtreme">Left</div><div class="extreme right" id="rightExtreme">Right</div></div>
+      <div class="clue" id="clue">?</div>
+      <div class="dial-wrap"><div class="dial" id="dial"><div class="target hidden" id="target"></div><div class="guess-marker hidden" id="guessMarker"></div></div><div class="dial-labels"><span>LEFT</span><span>RIGHT</span></div></div>
+      <div id="controls"></div>
+    </div>
+    <aside class="sidebar">
+      <div class="panel"><h3>Players</h3><div id="gamePlayers" class="players"></div><p class="hint" id="seatInfo"></p></div>
+      <div class="panel"><h3>Round log</h3><div class="log" id="eventLog"></div></div>
+    </aside>
+  </div>
+</section>
+<section id="win" class="hidden"><div class="panel win"><div class="phase">GAME OVER</div><h2 id="winnerText">Team wins!</h2><p id="finalScore" class="muted"></p><button id="newGameBtn">New game</button></div></section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const EXTREMES = [
+ ["Hot","Cold"],["Overrated","Underrated"],["Soft","Hard"],["Tiny","Huge"],["Boring","Exciting"],["Modern","古典的"],
+ ["Sweet","Sour"],["Slow","Fast"],["Friendly","Threatening"],["Cheap","Expensive"],["Messy","Neat"],["Quiet","Loud"],
+ ["Unhealthy","Healthy"],["Easy","Difficult"],["Uncool","Cool"],["Fragile","Durable"],["Common","Rare"],["Light","Heavy"],
+ ["Beautiful","Ugly"],["Safe","Dangerous"],["Simple","Complex"],["Early","Late"],["Fictional","Real"],["Bad","Good"],
+ ["Indoor","Outdoor"],["Relaxing","Stressful"],["Wet","Dry"],["Traditional","Innovative"],["Weak","Strong"],["Childish","Mature"]
+];
+const uidKey = "wavepuzzle_uid", roomKey = "wavepuzzle_room";
+let db=null, auth=null, myUid=null, roomCode=null, roomRef=null, roomData=null, state=null, isHot=false, hotNames=[], localUid=null, toastTimer=null, lastAnimationId=null, processing=false, hotTarget=null;
+function secretKey(round){return "wavepuzzle_secret_"+roomCode+"_"+round;}
+function saveSecretTarget(round,value){if(isHot)hotTarget=value;else localStorage.setItem(secretKey(round),String(value));}
+function getSecretTarget(round){if(isHot)return hotTarget;const v=localStorage.getItem(secretKey(round));return v===null?null:Number(v);}
+const rand = n => Math.floor(Math.random()*n);
+const makeCode = () => Array.from({length:5},()=> "ABCDEFGHJKLMNPQRSTUVWXYZ"[rand(24)]).join("");
+const clone = x => JSON.parse(JSON.stringify(x));
+function freshState(uids,names,winScore=10){return {v:1,uids:[...uids],names:[...names],teams:uids.map((_,i)=>i%2),scores:[0,0],winScore,round:1,phase:"psychic",psychicTeam:0,psychicSeat:0,left:"",right:"",target:50,clue:"",dial:50,guess:null,events:["Game started."],pending:null,animationId:null,winner:null};}
+function addEvent(s,msg){s.events.unshift("Round "+s.round+": "+msg);s.events=s.events.slice(0,30);}
+function nextRound(s){s.round++;s.phase="psychic";s.psychicTeam=1-s.psychicTeam;const teamSeats=s.uids.map((u,i)=>s.teams[i]===s.psychicTeam?i:-1).filter(i=>i>=0);s.psychicSeat=teamSeats[(s.round-1)%teamSeats.length];s.left="";s.right="";s.target=50;s.clue="";s.dial=50;s.guess=null;s.pending=null;s.animationId=null;addEvent(s,"New round. "+s.names[s.psychicSeat]+" is the Psychic.");}
+function applyAction(original,action){
+ const s=clone(original);
+ if(action.type==="beginRound"){s.phase="psychic";s.psychicSeat=s.uids.indexOf(action.uid);s.psychicTeam=s.teams[s.psychicSeat];s.left="";s.right="";s.clue="";s.target=rand(81)+10;s.dial=50;s.guess=null;s.pending=null;addEvent(s,s.names[s.psychicSeat]+" is the Psychic.");}
+ if(action.type==="setCard"&&s.phase==="psychic"){s.left=action.left;s.right=action.right;s.target=null;s.phase="clue";addEvent(s,"The Psychic chose a wavelength.");}
+ if(action.type==="giveClue"&&s.phase==="clue"){s.clue=action.clue.trim().split(/\s+/)[0];s.phase="team";addEvent(s,s.names[s.psychicSeat]+" gave a clue.");}
+ if(action.type==="setDial"&&s.phase==="team"){s.dial=Math.max(0,Math.min(100,Number(action.dial)));s.phase="guess";addEvent(s,"The Psychic team locked in its dial.");}
+ if(action.type==="setGuess"&&s.phase==="guess"){s.guess=action.side;s.phase="reveal";}
+ if(action.type==="reveal"&&s.phase==="reveal"){
+   const distance=Math.abs(s.dial-s.target);const points=distance<=4?4:distance<=9?3:distance<=16?2:distance<=25?1:0;
+   s.scores[s.psychicTeam]+=points;
+   const actual=s.dial<s.target?"left":"right";const other=1-s.psychicTeam;
+   const correct=s.guess===actual;if(correct)s.scores[other]+=1;
+   addEvent(s,"Target "+Math.round(s.target)+"; dial "+Math.round(s.dial)+". Psychic team +"+points+(correct?"; other team +1 for a correct "+actual+" guess.":"; side guess missed.") );
+   s.animationId="reveal-"+s.round+"-"+Date.now();
+   if(s.scores[0]>=s.winScore||s.scores[1]>=s.winScore){s.winner=s.scores[0]>=s.winScore?0:1;s.phase="over";addEvent(s,"Team "+(s.winner===0?"Blue":"Pink")+" wins!");}
+   else nextRound(s);
+ }
+ s.v=(original.v||0)+1;
+ return s;
+}
+function mine(){return !!state && !isHot && state.uids[state.psychicSeat]===myUid;}
+function isMyTeam(){return !!state && state.teams[state.psychicSeat]===state.teams[state.uids.indexOf(myUid)];}
+function currentSeat(){return state?state.uids.indexOf(myUid):-1;}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2300);}
+function show(section){["home","lobby","game","win"].forEach(x=>$(x).classList.toggle("hidden",x!==section));}
+function setConnection(t){$("connection").textContent=t;}
+function parseState(raw){try{return JSON.parse(raw||"null");}catch(e){return null;}}
+function renderLobby(){
+ if(!roomData)return;show("lobby");$("roomCode").textContent=roomCode;
+ const players=roomData.players||{};const list=Object.entries(players).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
+ $("lobbyPlayers").innerHTML=list.map(([id,p])=>'<span class="player-chip '+(id===myUid?'me':'')+'">'+escapeHtml(p.name)+(id===roomData.host?' ★':'')+(id===myUid?' (you)':'')+'</span>').join("");
+ const host=roomData.host===myUid;$("hostPanel").classList.toggle("hidden",!host);
+ $("lobbyStatus").textContent=list.length<2?"Need at least 2 players to start.":"Waiting for the host to start…";
+ $("startBtn").disabled=list.length<2;
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderGame(){
+ if(!state)return;
+ if(state.phase==="over"){show("win");$("winnerText").textContent="Team "+(state.winner===0?"Blue":"Pink")+" wins!";$("finalScore").textContent="Final score: "+state.scores[0]+" – "+state.scores[1];return;}
+ show("game");
+ const me=currentSeat(), myTeam=me>=0?state.teams[me]:-1, active=state.psychicTeam;
+ $("score0").textContent=state.scores[0];$("score1").textContent=state.scores[1];
+ $("team0").classList.toggle("active",active===0);$("team1").classList.toggle("active",active===1);
+ $("team0Names").textContent=state.names.filter((_,i)=>state.teams[i]===0).join(", ");
+ $("team1Names").textContent=state.names.filter((_,i)=>state.teams[i]===1).join(", ");
+ $("gamePlayers").innerHTML=state.names.map((n,i)=>'<span class="player-chip '+(i===me?'me':'')+'">'+escapeHtml(n)+(i===me?' (you)':'')+'</span>').join("");
+ $("seatInfo").textContent=me<0?"Hot-seat local game":"You are on Team "+(myTeam===0?"Blue":"Pink")+" · Seat "+(me+1);
+ $("leftExtreme").textContent=state.left||"Left extreme";$("rightExtreme").textContent=state.right||"Right extreme";
+ $("clue").textContent=state.clue||"…";
+ $("phaseLabel").textContent=({psychic:"PHASE 1 · PSYCHIC",clue:"PHASE 1 · CLUE",team:"PHASE 2 · PSYCHIC TEAM",guess:"PHASE 3 · OTHER TEAM",reveal:"PHASE 4 · REVEAL"}[state.phase]||state.phase).toUpperCase();
+ $("target").classList.toggle("hidden",state.phase!=="reveal");$("target").style.left=state.target+"%";
+ $("guessMarker").classList.toggle("hidden",state.guess===null);$("guessMarker").style.left=(state.guess==="left"? "10%":"90%");
+ $("dial").style.setProperty("--dial",state.dial+"%");
+ const direction=$("direction"), psychic=state.names[state.psychicSeat], isPsychic=me===state.psychicSeat;
+ if(state.phase==="psychic")direction.textContent=isPsychic?"You are the Psychic. Choose two extremes and secretly set the target.":"Waiting for "+psychic+" to choose the wavelength.";
+ else if(state.phase==="clue")direction.textContent=isPsychic?"Give your team a one-word clue. Do not reveal the target.":"Waiting for "+psychic+" to give a one-word clue.";
+ else if(state.phase==="team")direction.textContent=myTeam===active?(isPsychic?"Your team is choosing. Let them discuss; do not give more clues.":"Your team: discuss, then place the dial."):"Waiting for Team "+(active===0?"Blue":"Pink")+" to place the dial.";
+ else if(state.phase==="guess")direction.textContent=myTeam!==active?"Your team: guess whether the dial is left or right of the target.":"Waiting for the other team to make its left/right guess.";
+ else direction.textContent="Revealing the target…";
+ renderControls(me,myTeam,active,isPsychic);
+ $("eventLog").innerHTML=state.events.map(e=>"<p>"+escapeHtml(e)+"</p>").join("");
+}
+function renderControls(me,myTeam,active,isPsychic){
+ const c=$("controls");c.innerHTML="";
+ const add=(html)=>c.insertAdjacentHTML("beforeend",html);
+ if(state.phase==="psychic"&&(isPsychic||isHot)){
+  add('<p class="hint">Only you should see the target. Pick a pair of extremes and a secret target position.</p><div class="field"><label>Left extreme</label><input id="leftInput" maxlength="30" placeholder="e.g. Freezing"></div><div class="field"><label>Right extreme</label><input id="rightInput" maxlength="30" placeholder="e.g. Boiling"></div><div class="field"><label>Secret target position: <b id="targetVal">50</b>%</label><input class="slider" id="targetInput" type="range" min="10" max="90" value="50"></div><button id="cardSubmit">Lock wavelength</button>');
+  $("targetInput").oninput=e=>$("targetVal").textContent=e.target.value;
+  $("cardSubmit").onclick=()=>{const l=$("leftInput").value.trim(),r=$("rightInput").value.trim();if(!l||!r||l.toLowerCase()===r.toLowerCase())return toast("Enter two different extremes.");dispatch({type:"setCard",left:l,right:r,target:+$("targetInput").value});};
+ }else if(state.phase==="clue"&&(isPsychic||isHot)){
+  add('<p class="hint">Give exactly one word. Your teammates cannot see the secret target.</p><div class="field"><input id="clueInput" maxlength="32" placeholder="Your one-word clue"></div><button id="clueSubmit">Give clue</button>');
+  $("clueSubmit").onclick=()=>{const v=$("clueInput").value.trim();if(!v||/\s/.test(v))return toast("Please enter one word.");dispatch({type:"giveClue",clue:v});};
+ }else if(state.phase==="team"&&myTeam===active&&(!isPsychic||isHot)){
+  add('<p class="hint">Discuss the clue with your team. Place the dial where the clue belongs between the extremes.</p><div class="field"><label>Dial position: <b id="dialVal">50</b>%</label><input class="slider" id="dialInput" type="range" min="0" max="100" value="50"></div><button id="dialSubmit">Lock team dial</button>');
+  $("dialInput").oninput=e=>{$("dialVal").textContent=e.target.value;$("dial").style.background="linear-gradient(90deg,#6d879f 0 10%,#e4e8ec 10% 20%,#e4e8ec 80% 90%,#6d879f 90% 100%)";};
+  $("dialSubmit").onclick=()=>dispatch({type:"setDial",dial:+$("dialInput").value});
+ }else if(state.phase==="guess"&&(myTeam!==active||isHot)){
+  add('<p class="hint">The other team has locked in its dial. Where do you think the hidden target is?</p><div class="choice-row"><button id="guessLeft">Target is LEFT</button><button id="guessRight" class="secondary">Target is RIGHT</button></div>');
+  $("guessLeft").onclick=()=>dispatch({type:"setGuess",side:"left"});$("guessRight").onclick=()=>dispatch({type:"setGuess",side:"right"});
+ }else if(state.phase==="reveal"&&(isPsychic||isHot)){
+  add('<p class="hint">Reveal the target and score this round.</p><button id="revealBtn">Reveal & score</button>');$("revealBtn").onclick=()=>dispatch({type:"reveal"});
+ }else if(state.phase==="team"&&isPsychic)add('<p class="hint">You are the Psychic. Stay quiet while your team discusses and chooses a position.</p>');
+ else add('<p class="hint">Waiting for the active player or team…</p>');
+}
+function dispatch(action){
+ if(isHot){if(!canHotAct(action))return;state=applyAction(state,action);renderGame();return;}
+ if(!roomRef||processing)return;
+ processing=true;
+ roomRef.child("state").transaction(raw=>{
+   const current=parseState(raw);if(!current||current.v!==state.v)return;
+   if(!canAct(current,action,myUid))return;
+   return JSON.stringify(applyAction(current,action));
+ },(err,committed,snap)=>{
+   processing=false;
+   if(err)toast("Could not save action: "+err.message);
+   if(!committed){if(snap&&snap.val())state=parseState(snap.val());renderGame();toast("Game updated elsewhere. Please try again.");}
+ });
+}
+function canAct(s,a,uid){
+ const seat=s.uids.indexOf(uid);if(seat<0)return false;
+ if(a.type==="setCard"||a.type==="giveClue")return seat===s.psychicSeat;
+ if(a.type==="setDial")return s.phase==="team"&&s.teams[seat]===s.psychicTeam&&(seat!==s.psychicSeat||s.uids.length===2);
+ if(a.type==="setGuess")return s.phase==="guess"&&s.teams[seat]!==s.psychicTeam;
+ if(a.type==="reveal")return s.phase==="reveal"&&seat===s.psychicSeat;
+ return false;
+}
+function canHotAct(a){const seat=state.uids.indexOf(localUid);if(a.type==="setCard"||a.type==="giveClue"||a.type==="reveal")return seat===state.psychicSeat;return true;}
+function startHot(){
+ const names=$("hotNames").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,12);if(names.length<2)return toast("Enter at least two names.");
+ isHot=true;hotNames=names;localUid="hot-0";state=freshState(names.map((_,i)=>"hot-"+i),names);state.phase="psychic";state.psychicSeat=0;state.psychicTeam=0;show("game");renderGame();
+}
+function setupHotseatPass(){/* Hot-seat is deliberately pass-and-play; local players use the same shared screen. */}
+async function initFirebase(){
+ if(!window.FB_CONFIG||!FB_CONFIG.apiKey||FB_CONFIG.apiKey==="YOUR_API_KEY"){setConnection("Hot-seat available · Firebase not configured");return;}
+ try{
+  const app=firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.database();
+  await auth.signInAnonymously();myUid=auth.currentUser.uid;setConnection("Connected");
+  const saved=JSON.parse(localStorage.getItem(roomKey)||"null");
+  if(saved&&saved.code){await rejoin(saved.code);}
+ }catch(e){setConnection("Firebase error");console.error(e);toast("Firebase setup issue: "+e.message);}
+}
+async function createRoom(){
+ if(!myUid)return toast("Firebase isn't configured yet. Use hot-seat or add your Firebase config.");
+ const name=$("playerName").value.trim();if(!name)return toast("Enter your name.");
+ let code=makeCode();let ref=db.ref("games/"+code);
+ const initial=freshState([myUid],[name]);initial.phase="psychic";initial.psychicSeat=0;initial.psychicTeam=0;
+ try{await ref.set({host:myUid,status:"lobby",players:{[myUid]:{name,t:Date.now()}},state:JSON.stringify(initial)});roomCode=code;roomRef=ref;localStorage.setItem(roomKey,JSON.stringify({code,name}));listenRoom();}catch(e){toast("Room creation failed: "+e.message);}
+}
+async function joinRoom(){
+ if(!myUid)return toast("Firebase isn't configured yet. Use hot-seat or add your Firebase config.");
+ const name=$("playerName").value.trim(),code=$("joinCode").value.trim().toUpperCase();if(!name||code.length!==5)return toast("Enter your name and a five-letter code.");
+ await rejoin(code,name);
+}
+async function rejoin(code,nameOverride){
+ const ref=db.ref("games/"+code);
+ try{
+  const snap=await ref.once("value");if(!snap.exists())return toast("Room not found. Check the code.");
+  const data=snap.val();if(data.status!=="lobby"&&!(data.players&&data.players[myUid]))return toast("That game has already started.");
+  const name=nameOverride||((JSON.parse(localStorage.getItem(roomKey)||"{}").name)||"Player");
+  if(!data.players||!data.players[myUid]){if(data.status!=="lobby")return toast("This game is already in progress.");await ref.child("players/"+myUid).set({name,t:Date.now()});}
+  roomCode=code;roomRef=ref;localStorage.setItem(roomKey,JSON.stringify({code,name}));listenRoom();
+ }catch(e){toast("Couldn't join room: "+e.message);}
+}
+function listenRoom(){
+ if(roomRef)roomRef.off();
+ roomRef.on("value",snap=>{
+  if(!snap.exists()){leaveLocal(false);return;}
+  roomData=snap.val();
+  if(roomData.status==="playing"){state=parseState(roomData.state);if(state){isHot=false;renderGame();}}
+  else renderLobby();
+ });
+}
+async function startOnline(){
+ if(!roomRef||roomData.host!==myUid)return;
+ const players=Object.entries(roomData.players||{}).sort((a,b)=>a[1].t-b[1].t);if(players.length<2)return;
+ const uids=players.map(x=>x[0]),names=players.map(x=>x[1].name);
+ let s=freshState(uids,names,Math.max(5,Math.min(20,+$("winScore").value||10)));s.psychicSeat=0;s.psychicTeam=0;
+ try{
+  await roomRef.child("state").set(JSON.stringify(s));
+  await roomRef.child("status").set("playing");
+ }catch(e){toast("Couldn't start: "+e.message);}
+}
+async function leaveRoom(){
+ if(isHot){leaveLocal();return;}
+ if(roomRef&&myUid){try{await roomRef.child("players/"+myUid).remove();}catch(e){console.warn(e);}}
+ leaveLocal(true);
+}
+function leaveLocal(clear){
+ if(roomRef)roomRef.off();roomRef=null;roomData=null;state=null;roomCode=null;isHot=false;
+ if(clear!==false)localStorage.removeItem(roomKey);show("home");
+}
+$("createBtn").onclick=createRoom;$("joinBtn").onclick=joinRoom;$("startBtn").onclick=startOnline;
+$("leaveLobby").onclick=leaveRoom;$("newGameBtn").onclick=leaveRoom;$("hotBtn").onclick=startHot;
+$("joinCode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,5));
+window.addEventListener("beforeunload",()=>{if(roomRef)roomRef.off();});
+initFirebase();
+</script>
+</body></html>
